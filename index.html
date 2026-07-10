@@ -72,6 +72,15 @@ section{position:relative;overflow:hidden}
 #shorts .card .title a:hover{color:#c22800}
 #shorts .card img{aspect-ratio:16/9}
 
+/* ---------- CLIENTS (yellow) ---------- */
+#clients{background:#ffd23f;padding:90px 24px 40px}
+#clients .kicker{color:#083a8c}
+#clients h2{color:#0b1430;font-size:clamp(24px,3.5vw,40px);font-weight:800;margin-bottom:26px}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px}
+.lgrid a{background:#fff;border-radius:12px;padding:16px;display:flex;align-items:center;justify-content:center;transition:transform .2s;min-height:90px}
+.lgrid a:hover{transform:scale(1.05)}
+.lgrid img{max-width:100%;max-height:60px;object-fit:contain}
+
 /* ---------- FOOTER (yellow) ---------- */
 footer{background:#ffd23f;color:#0b1430;padding:70px 24px 60px;text-align:center}
 footer h3{font-size:clamp(24px,3.5vw,36px);font-weight:800}
@@ -132,6 +141,14 @@ footer p{margin-top:10px;color:#4a3f10}
 <h2>Shorts &amp; reels</h2>
 <div class="grid" id="sgrid"></div>
 <button class="more" id="smore" style="background:#0b1430cc;border-color:#0b1430">Show all shorts</button>
+</div>
+</section>
+
+<section id="clients">
+<div class="wrap">
+<div class="kicker">Clients &amp; partners</div>
+<h2>Brands we've filmed for</h2>
+<div class="lgrid" id="lgrid"></div>
 </div>
 </section>
 
@@ -294,6 +311,10 @@ document.getElementById('q').addEventListener('input',e=>{term=e.target.value.to
 document.getElementById('vmore').onclick=()=>{vLimit=999;render()};
 document.getElementById('smore').onclick=()=>{sLimit=999;render()};
 render();
+/* client logos - budotsmediaph-cdn */
+const CDN='https://raw.githubusercontent.com/budotsmediaph/budotsmediaph-cdn/main/public/';
+const LOGOS=[["department-tourism-philippines-bw-logo.png","Philippines Department of Tourism","https://tourism.gov.ph"],["budotdsmediaphilippines-bw-logo-jpark-resort.png","JPark Island Resort & Waterpark","https://www.jparkislandresort.com"],["nustar-resort-casino-logo-bw.png","NUSTAR Resort & Casino","https://www.nustar.ph"],["megaworld-lgoo-bw.png","Megaworld","https://www.megaworldcorp.com"],["mactan-new-town-logo-bw.png","The Mactan Newtown","https://www.themactannewtown.com"],["savoy-hotel-mactan-logo.png","Savoy Hotel Mactan Newtown","https://www.savoyhotelmactan.com.ph"],["belmont-hotel-mactan.png","Belmont Hotel Mactan","https://www.belmonthotelmactan.com.ph"],["nouveau-resort-camiguin.png","Nouveau Resort Camiguin","https://www.nouveauresort.com"],["brides-of-triton-logo-bw.png","The Brides at Triton Wedding Expo","https://www.jparkislandresort.com"],["byd-cars-logo.png","BYD Cars Philippines","https://www.bydcarsphilippines.com"],["harldeydavidson-logo-philippines-budotsmedia.png","Harley-Davidson of Cebu","https://www.harley-davidson.com/ph/en/index.html"],["budotsmedia-philippines-triumph-motors.png","Triumph Motorcycles","https://www.triumphmotorcycles.ph"],["cclex-logo-bw.png","CCLEX","https://www.cclex.com.ph"],["philippines-municipality-cordova-logo-bw-budtsmediaphilippines.png","Municipality of Cordova","https://www.cordova.gov.ph"],["aboitiz-foundation-philippines.png","Aboitiz Foundation","https://aboitizfoundation.org"],["jpomrganchase-logo-bw.png","JPMorganChase","https://www.jpmorganchase.com"],["accenture-bw-logo.png","Accenture","https://www.accenture.com/ph-en"],["dexcom-logo-bw.png","Dexcom","https://www.dexcom.com"],["ascendion-logo-bw.png","Ascendion","https://ascendion.com"],["conduent-logo.png","Conduent","https://www.conduent.com"],["foundever-logo-bw.png","Foundever","https://foundever.com"],["aetrex-logo-bw.png","Aetrex","https://www.aetrex.com"],["condura-logo-bw.png","Condura","https://condura.ph"],["budotsmedia-paramout-life-insurance.png","Paramount Life & General Insurance","https://www.paramount.com.ph"],["gordon-ramsey-fish-chips-logo.png","Gordon Ramsay Fish & Chips","https://www.gordonramsayrestaurants.com"],["budotsmediaph-gordonramsey-streetburger.png","Street Burger by Gordon Ramsay","https://www.gordonramsayrestaurants.com/street-burger/"],["odv-creative.png","ODV Creative","https://odvcreative.com"],["haejok-hopping-philippines-logo-bw.png","Haejeok Hopping","https://www.facebook.com/Heajeok2030/"],["club-cebu-hopping-logo.png","Club Cebu Island Hopping","https://github.com/budotsmediaph/budotsmediaph-cdn"],["budotsmediaph-behotelresorts.png","Be Hotels & Resorts","https://github.com/budotsmediaph/budotsmediaph-cdn"],["dextra-philippines-logo-budotsmediaph.png","Dextra Philippines","https://github.com/budotsmediaph/budotsmediaph-cdn"],["asiavox-logo-budotsmedia.gif","Asiavox","https://github.com/budotsmediaph/budotsmediaph-cdn"]];
+document.getElementById('lgrid').innerHTML=LOGOS.map(function(l){return '<a href="'+l[2]+'" target="_blank" rel="noopener" title="'+l[1]+'"><img loading="lazy" src="'+CDN+l[0]+'" alt="'+l[1]+'"></a>'}).join('');
 /* parallax */
 const layers=document.querySelectorAll('.layer[data-speed]');
 addEventListener('scroll',()=>{const y=scrollY;layers.forEach(l=>{const s=parseFloat(l.dataset.speed);const r=l.parentElement.getBoundingClientRect();l.style.transform=`translateY(${(r.top)*s*-1}px)`})},{passive:true});
