@@ -3,170 +3,186 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Budots Media Philippines — Video Library</title>
+<title>Budots Media Philippines — Film, Flight & AI</title>
 <meta name="description" content="Event videography, drone/FPV, AI & 3D production — Cebu, Philippines. Full video library.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;1,400&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
+:root{
+  --ink:#09090b;
+  --paper:#f4f1ea;
+  --gold:#d4a843;
+  --cream:#faf8f5;
+  --gray:#8892a6;
+}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font:16px/1.6 system-ui,'Segoe UI',Roboto,sans-serif;color:#fff;background:#000;overflow-x:hidden}
-a{color:inherit}
+html{scroll-behavior:smooth;scrollbar-color:#333 var(--ink)}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--ink);color:var(--paper);overflow-x:hidden;line-height:1.55}
+::selection{background:var(--gold);color:#000}
 
-/* ---------- parallax layers ---------- */
-.layer{position:absolute;inset:0;pointer-events:none;will-change:transform}
-section{position:relative;overflow:hidden}
+/* Typography */
+.serif{font-family:'Cormorant Garamond',Georgia,serif}
+h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:300;letter-spacing:-.035em;line-height:.92;text-wrap:balance}
 
-/* ---------- HERO (black) ---------- */
-#hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;background:#000}
-#stars{position:absolute;inset:-20% 0;background-image:radial-gradient(1.5px 1.5px at 20% 30%,#fff8,transparent),radial-gradient(1px 1px at 40% 70%,#fff6,transparent),radial-gradient(2px 2px at 60% 20%,#fff9,transparent),radial-gradient(1px 1px at 80% 50%,#fff7,transparent),radial-gradient(1.5px 1.5px at 10% 80%,#fff5,transparent),radial-gradient(1px 1px at 90% 85%,#fff8,transparent),radial-gradient(1.5px 1.5px at 50% 55%,#fff6,transparent),radial-gradient(1px 1px at 30% 10%,#fff7,transparent),radial-gradient(1.5px 1.5px at 70% 90%,#fff5,transparent);background-size:600px 600px}
-.hero-inner{position:relative;z-index:2;padding:24px;max-width:900px}
-.hero-inner h1{font-size:clamp(38px,7vw,84px);font-weight:800;letter-spacing:-.02em;line-height:1.05;background:linear-gradient(90deg,#fff,#7db4ff 55%,#ffd23f);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero-inner p{margin-top:18px;font-size:clamp(16px,2.2vw,22px);color:#b9c4d4}
-.hero-cta{margin-top:34px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-.btn{display:inline-block;padding:13px 26px;border-radius:40px;text-decoration:none;font-weight:600;transition:transform .2s}
-.btn:hover{transform:scale(1.05)}
-.btn.red{background:#ff0033;color:#fff}
-.btn.ghost{border:1.5px solid #ffffff55;color:#fff}
-.scroll-hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);color:#ffffff77;font-size:13px;letter-spacing:.2em;text-transform:uppercase;animation:bob 2s infinite}
-@keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,8px)}}
+/* Hero */
+.hero{min-height:100vh;position:relative;display:grid;place-items:center;overflow:hidden;background:radial-gradient(1200px 800px at 20% 30%,#1a1a2e 0%,transparent 60%),radial-gradient(1000px 700px at 80% 80%,#142b3a 0%,transparent 60%),var(--ink)}
+.hero::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 40px,rgba(255,255,255,.015) 40px 41px);pointer-events:none;opacity:.6}
+.hero-inner{position:relative;z-index:2;padding:4vw;text-align:center;max-width:1200px}
+.hero h1{font-size:clamp(56px,12vw,180px);margin-bottom:1.5rem;text-wrap:balance}
+.hero h1 span{display:block;color:var(--gold);font-style:italic;font-weight:400}
+.hero p{font-size:clamp(16px,1.8vw,24px);color:var(--gray);max-width:640px;margin:0 auto;line-height:1.7}
+.hero-cta{margin-top:3rem;display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 32px;border-radius:100px;text-decoration:none;font-weight:600;font-size:15px;transition:transform .25s ease,background .25s;color:var(--paper);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(6px);background:rgba(255,255,255,.06)}
+.btn:hover{transform:translateY(-3px);background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.25)}
+.btn.primary{background:var(--gold);color:#0a0a0a;border-color:var(--gold)}
+.btn.primary:hover{background:#c2983c;border-color:#c2983c}
+.scroll{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);color:var(--gray);font-size:11px;letter-spacing:.2em;text-transform:uppercase;animation:bob 2.4s ease infinite}
+@keyframes bob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(10px)}}
 
-/* ---------- ABOUT (black → deep blue) ---------- */
-#about{background:linear-gradient(180deg,#000 0%,#04123a 55%,#0a2a6b 100%);padding:130px 24px}
-.wrap{max-width:1150px;margin:0 auto;position:relative;z-index:2}
-.kicker{font-size:13px;letter-spacing:.25em;text-transform:uppercase;color:#7db4ff;margin-bottom:14px}
-#about h2,#videos h2,#shorts h2{font-size:clamp(28px,4.5vw,48px);font-weight:800;margin-bottom:18px}
-#about p.lead{max-width:760px;color:#c9d6ea;font-size:18px}
-.stats{margin-top:56px;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:18px}
-.stat{background:#ffffff0d;border:1px solid #ffffff1a;border-radius:16px;padding:26px 20px;text-align:center;backdrop-filter:blur(4px)}
-.stat b{display:block;font-size:34px;color:#ffd23f}
-.stat span{color:#b9c4d4;font-size:14px}
-.blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5}
-.blob.b1{width:420px;height:420px;background:#1e5fd9;top:-80px;right:-120px}
-.blob.b2{width:340px;height:340px;background:#123c8f;bottom:-60px;left:-100px}
+/* Sections */
+section{position:relative;padding:140px 5vw;overflow:hidden}
+.wrap{max-width:1280px;margin:0 auto}
+.kicker{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;font-weight:600}
+h2{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(36px,5.5vw,80px);font-weight:300;line-height:1.05;margin-bottom:1.2rem;letter-spacing:-.03em;text-wrap:balance}
+h2 em{color:var(--gold);font-style:italic;font-weight:400}
+.lead{font-size:clamp(16px,1.4vw,20px);color:#b0a99e;max-width:720px;line-height:1.7}
 
-/* ---------- VIDEOS (blue) ---------- */
-#videos{background:linear-gradient(180deg,#0a2a6b 0%,#1250b4 60%,#1e6fd9 100%);padding:120px 24px}
-.controls{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0 30px}
-.controls input{flex:1;min-width:230px;padding:12px 18px;border-radius:40px;border:1px solid #ffffff33;background:#ffffff14;color:#fff;font-size:15px;outline:none}
-.controls input::placeholder{color:#cfe0ff99}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
-.card{background:#ffffff10;border:1px solid #ffffff1f;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,background .2s;opacity:0;transform:translateY(26px)}
-.card.in{opacity:1;transform:none;transition:opacity .5s,transform .5s}
-.card:hover{transform:translateY(-4px);background:#ffffff1c}
-.card img{width:100%;aspect-ratio:16/9;object-fit:cover;background:#000;display:block}
-.card .body{padding:14px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
-.card .title{font-weight:650;font-size:15px;line-height:1.35}
-.card .title a{text-decoration:none}
-.card .title a:hover{color:#ffd23f}
-.card .desc{font-size:13px;color:#d7e4ff;opacity:.85;flex:1}
-.card .date{font-size:12.5px;color:#cfe0ff99}
-.more{margin:34px auto 0;display:block;background:#ffffff22;border:1px solid #ffffff44;color:#fff;padding:12px 34px;border-radius:40px;font-size:15px;cursor:pointer}
-.more:hover{background:#ffffff33}
+/* About */
+#about{background:linear-gradient(180deg,var(--ink) 0%,#0c0f14 40%,#0f1218 100%);position:relative}
+.blob{position:absolute;border-radius:50%;filter:blur(120px);opacity:.35;pointer-events:none;z-index:0}
+.blob.b1{width:600px;height:600px;background:#1a3a52;top:-200px;right:-160px}
+.blob.b2{width:500px;height:500px;background:#2a1f0a;bottom:-180px;left:-140px}
+.stats{margin-top:60px;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px}
+.stat{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:28px 20px;text-align:center;backdrop-filter:blur(8px)}
+.stat b{display:block;font-size:36px;color:var(--gold);font-family:'Cormorant Garamond',serif;font-weight:300}
+.stat span{color:#8892a6;font-size:13px;display:block;margin-top:6px}
 
-/* ---------- SHORTS (blue → yellow) ---------- */
-#shorts{background:linear-gradient(180deg,#1e6fd9 0%,#5f9be0 30%,#f7c948 78%,#ffd23f 100%);padding:120px 24px 140px}
-#shorts .kicker{color:#083a8c}
-#shorts h2{color:#0b1430}
-#shorts .card{background:#ffffff85;border-color:#ffffff;color:#0b1430}
-#shorts .card .desc{color:#33415e}
-#shorts .card .date{color:#5c6b8a}
-#shorts .card .title a:hover{color:#c22800}
-#shorts .card img{aspect-ratio:16/9}
+/* Videos */
+#videos{background:#0a0c10;position:relative}
+#videos::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,#ffffff15,transparent)}
+.controls{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0 36px}
+.controls input{flex:1;min-width:260px;padding:14px 22px;border-radius:50px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);color:var(--paper);font-size:15px;outline:none;font-family:inherit;transition:border-color .2s}
+.controls input:focus{border-color:var(--gold)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px}
+.card{background:#0f1115;border:1px solid rgba(255,255,255,.06);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:transform .3s ease,background .3s,border-color .3s;opacity:0;transform:translateY(30px)}
+.card.in{opacity:1;transform:translateY(0);transition:opacity .6s ease,transform .6s ease,border-color .3s}
+.card:hover{transform:translateY(-8px);border-color:rgba(255,255,255,.2);background:#12141a}
+.card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;transition:transform .4s ease;background:#08090c}
+.card:hover img{transform:scale(1.03)}
+.card .body{padding:20px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card .title{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:18px;line-height:1.25}
+.card .title a{text-decoration:none;color:var(--paper);transition:color .2s}
+.card .title a:hover{color:var(--gold)}
+.card .desc{font-size:13.5px;color:#9a948e;flex:1;line-height:1.55}
+.card .date{font-size:12px;color:#5c636a;text-transform:uppercase;letter-spacing:.06em}
+.more{margin:48px auto 0;display:block;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:var(--paper);padding:14px 36px;border-radius:50px;font-size:15px;cursor:pointer;font-family:inherit;font-weight:600;transition:all .25s}
+.more:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25);transform:translateY(-2px)}
 
-/* ---------- CLIENTS (yellow) ---------- */
-#clients{background:#ffd23f;padding:90px 24px 40px}
-#clients .kicker{color:#083a8c}
-#clients h2{color:#0b1430;font-size:clamp(24px,3.5vw,40px);font-weight:800;margin-bottom:26px}
-.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px}
-.lgrid a{background:#fff;border-radius:12px;padding:16px;display:flex;align-items:center;justify-content:center;transition:transform .2s;min-height:90px}
-.lgrid a:hover{transform:scale(1.05)}
-.lgrid img{max-width:100%;max-height:60px;object-fit:contain}
+/* Shorts */
+#shorts{background:linear-gradient(180deg,#0f1218 0%,#1a1610 50%,#12100b 100%);position:relative}
+#shorts .kicker{color:#d4a843}
+#shorts h2{color:#f4f1ea}
+#shorts h2 em{color:#c2983c}
+#shorts .card{background:#151210;border-color:rgba(255,255,255,.06)}
+#shorts .card:hover{background:#1a1810;border-color:rgba(255,255,255,.2)}
+#shorts .more{background:#2a2415;border-color:rgba(255,255,255,.15)}
 
-/* ---------- FOOTER (yellow) ---------- */
-footer{background:#ffd23f;color:#0b1430;padding:70px 24px 60px;text-align:center}
-footer h3{font-size:clamp(24px,3.5vw,36px);font-weight:800}
-footer p{margin-top:10px;color:#4a3f10}
-.socials{margin-top:26px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-.socials a{background:#0b1430;color:#ffd23f;text-decoration:none;padding:11px 24px;border-radius:40px;font-weight:600;transition:transform .2s}
-.socials a:hover{transform:scale(1.06)}
-.sun{position:absolute;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,#fff2b8,#ffd23f00 70%);top:-140px;left:50%;transform:translateX(-50%);opacity:.9}
+/* Clients */
+#clients{background:#0d0e11;position:relative}
+#clients .kicker{color:var(--gold)}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.lgrid a{background:#121215;border:1px solid rgba(255,255,255,.06);border-radius:14px;padding:22px;display:flex;align-items:center;justify-content:center;transition:transform .2s,background .2s,border-color .2s;min-height:100px;text-decoration:none}
+.lgrid a:hover{transform:scale(1.04);background:#16171a;border-color:rgba(255,255,255,.15)}
+.lgrid img{max-width:100%;max-height:50px;object-fit:contain;filter:grayscale(100%) contrast(1.2);opacity:.85;transition:opacity .2s}
+.lgrid a:hover img{opacity:1;filter:grayscale(60%) contrast(1.1)}
+
+/* Footer */
+footer{background:#07080a;padding:120px 5vw 50px;text-align:center;position:relative;overflow:hidden}
+footer::before{content:'';position:absolute;top:-120px;left:50%;transform:translateX(-50%);width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,#3a2a15,#07080a 70%);opacity:.5;pointer-events:none}
+footer h3{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(32px,5vw,60px);font-weight:300;line-height:1.05;margin-bottom:10px}
+footer p{color:#7a746d;margin-top:10px;font-size:15px}
+.socials{margin-top:36px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.socials a{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:var(--paper);text-decoration:none;padding:12px 26px;border-radius:50px;font-weight:600;font-size:14px;transition:all .2s}
+.socials a:hover{transform:translateY(-3px);background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2)}
+footer .sub{text-align:center;margin-top:40px;color:#555;font-size:13px}
+
+/* Responsive */
+@media(max-width:640px){
+  section{padding:100px 5vw}
+  .grid{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}
+}
 </style>
 </head>
 <body>
 
-<section id="hero">
-<div id="stars" class="layer" data-speed="-0.25"></div>
-<div class="hero-inner">
-<h1>BUDOTS MEDIA<br>PHILIPPINES</h1>
-<p>Stories · Drones · Maps · AI<br>Lapu-Lapu City · Cebu · Philippines · since 2014</p>
-<div class="hero-cta">
-<a class="btn red" href="https://www.youtube.com/channel/UCq7YUYIdRcTE7oIslPAYTUA?sub_confirmation=1" target="_blank">▶ Subscribe on YouTube</a>
-<a class="btn ghost" href="#videos">Browse the library</a>
-<a class="btn ghost" href="https://barts83eu.github.io/budotsmediaph-202606-fable5/" target="_blank">Main site →</a>
-</div>
-</div>
-<div class="scroll-hint">scroll ↓</div>
+<section class="hero" aria-label="Hero">
+  <div class="hero-inner">
+    <h1>Budots Media <span>Philippines</span></h1>
+    <p>Event films, drone cinematography, 3D mapping and generative AI — built in Cebu since 2014.</p>
+    <div class="hero-cta">
+      <a class="btn primary" href="#videos">Browse the library</a>
+      <a class="btn" href="#about">About the studio</a>
+    </div>
+  </div>
+  <div class="scroll" aria-hidden="true">scroll ↓</div>
 </section>
 
 <section id="about">
-<div class="blob b1 layer" data-speed="0.15"></div>
-<div class="blob b2 layer" data-speed="-0.1"></div>
-<div class="wrap">
-<div class="kicker">Who we are</div>
-<h2>We turn the Philippines into stories the world can see</h2>
-<p class="lead">Founded in 2014 by Bart Sakwerda during the post-Haiyan rehabilitation — first in Budlaan, then Banilad, now a full production house in Lapu-Lapu City. We film, fly, map and animate — and now we build AI: our priority is a sovereign Filipino language model and multimodal generative AI that speaks Cebuano and Tagalog natively. Offices in the Philippines, Poland and the UK; clients from Cebu to Riyadh, Dubai, Singapore and Kuala Lumpur.</p>
-<p class="lead" style="margin-top:16px;font-size:15px">Clients &amp; partners: Philippines Department of Tourism · DOT Region 7 (FMA7 · RIDE7 · DIVE7) · JPARK Island Resort · NUSTAR · Megaworld · BYD · Aboitiz Foundation · CCLEX · Foundever · Conduent · Dexcom · Green Concepts &amp; Events · Gordon Ramsay Restaurants — <a href="https://barts83eu.github.io/budotsmediaph-202606-fable5/partners/" target="_blank" style="color:#ffd23f">all partners →</a></p>
-<div class="stats">
-<div class="stat"><b>116+</b><span>published videos</span></div>
-<div class="stat"><b>2014</b><span>founded in Cebu</span></div>
-<div class="stat"><b>3</b><span>offices — PH · PL · UK</span></div>
-<div class="stat"><b>AI·3D</b><span>genAI &amp; Gaussian splatting</span></div>
-</div>
-<p style="margin-top:30px;color:#c9d6ea">Read more: <a href="https://barts83eu.github.io/budotsmediaph-202606-fable5/stories/" target="_blank" style="color:#ffd23f">Stories</a> · <a href="https://barts83eu.github.io/budotsmediaph-202606-fable5/stories/history/" target="_blank" style="color:#ffd23f">Our history</a> · <a href="https://barts83eu.github.io/budotsmediaph-202606-fable5/ai/" target="_blank" style="color:#ffd23f">AI lab</a> · <a href="https://barts83eu.github.io/budotsmediaph-202606-fable5/showcase/" target="_blank" style="color:#ffd23f">Showcase</a></p>
-</div>
+  <div class="blob b1"></div><div class="blob b2"></div>
+  <div class="wrap">
+    <div class="kicker">About</div>
+    <h2>Stories the Philippines <em>deserves</em> to see.</h2>
+    <p class="lead">Founded by Bart Sakwerda during post-Haiyan rehabilitation — first in Budlaan, then Banilad, now a full production house in Lapu-Lapu City. We film, fly, map and animate. And we build AI: our priority is a sovereign Filipino-language model that speaks Cebuano and Tagalog natively.</p>
+    <div class="stats">
+      <div class="stat"><b>116+</b><span>videos published</span></div>
+      <div class="stat"><b>2014</b><span>founded in Cebu</span></div>
+      <div class="stat"><b>3</b><span>offices — PH · PL · UK</span></div>
+      <div class="stat"><b>AI · 3D</b><span>genAI & Gaussian splatting</span></div>
+    </div>
+  </div>
 </section>
 
-<section id="videos">
-<div class="wrap">
-<div class="kicker">Long-form</div>
-<h2>Event films &amp; documentaries</h2>
-<div class="controls"><input id="q" type="search" placeholder="Search everything… JPARK, DIVE7, wedding, drone, eskrima"></div>
-<div class="grid" id="vgrid"></div>
-<button class="more" id="vmore">Show all videos</button>
-</div>
+<section id="videos" aria-label="Video library">
+  <div class="wrap">
+    <div class="kicker">Library</div>
+    <h2>Event films & <em>documentaries</em></h2>
+    <div class="controls"><input id="q" type="search" placeholder="Search everything… JPARK, DIVE7, drone, eskrima"></div>
+    <div class="grid" id="vgrid"></div>
+    <button class="more" id="vmore">Show all videos</button>
+  </div>
 </section>
 
-<section id="shorts">
-<div class="wrap">
-<div class="kicker">Short-form</div>
-<h2>Shorts &amp; reels</h2>
-<div class="grid" id="sgrid"></div>
-<button class="more" id="smore" style="background:#0b1430cc;border-color:#0b1430">Show all shorts</button>
-</div>
+<section id="shorts" aria-label="Shorts">
+  <div class="wrap">
+    <div class="kicker">Short-form</div>
+    <h2>Reels & <em>shorts</em></h2>
+    <div class="grid" id="sgrid"></div>
+    <button class="more" id="smore">Show all shorts</button>
+  </div>
 </section>
 
-<section id="clients">
-<div class="wrap">
-<div class="kicker">Clients &amp; partners</div>
-<h2>Brands we've filmed for</h2>
-<div class="lgrid" id="lgrid"></div>
-</div>
+<section id="clients" aria-label="Clients">
+  <div class="wrap">
+    <div class="kicker">Partners</div>
+    <h2>Clients we've <em>filmed for</em></h2>
+    <div class="lgrid" id="lgrid"></div>
+  </div>
 </section>
 
-<footer>
-<div class="sun layer" data-speed="-0.12"></div>
-<div class="wrap">
-<h3>Let's shoot your next event.</h3>
-<p>Cebu · Philippines — also present in Saudi Arabia &amp; UK</p>
-<div class="socials">
-<a href="https://www.youtube.com/channel/UCq7YUYIdRcTE7oIslPAYTUA?sub_confirmation=1" target="_blank">YouTube</a>
-<a href="https://facebook.com/budots.media.ph" target="_blank">Facebook</a>
-<a href="https://instagram.com/budotsmediaph" target="_blank">Instagram</a>
-<a href="https://www.linkedin.com/company/budots" target="_blank">LinkedIn</a>
-<a href="https://barts83eu.github.io/budotsmediaph-202606-fable5/" target="_blank">Main site</a>
-</div>
-<p style="margin-top:26px;font-size:14px"><a href="https://barts83eu.github.io/budotsmediaph-202606-fable5/stories/" style="color:#0b1430">Stories</a> · <a href="https://barts83eu.github.io/budotsmediaph-202606-fable5/ai/" style="color:#0b1430">AI</a> · <a href="https://barts83eu.github.io/budotsmediaph-202606-fable5/partners/" style="color:#0b1430">Partners</a> · <a href="https://kalanggaman.com" style="color:#0b1430">Kalanggaman.com</a> · <a href="https://x.com/bartsakwerda" style="color:#0b1430">X</a></p>
-<p style="margin-top:20px;font-size:13px">© 2026 Budots Media Philippines · Founded by Bart Sakwerda</p>
-</div>
+<footer aria-label="Footer">
+  <div class="wrap">
+    <h3>Let's shoot your next event.</h3>
+    <p>Cebu · Philippines — also present in Saudi Arabia & UK</p>
+    <div class="socials">
+      <a href="https://www.youtube.com/channel/UCq7YUYIdRcTE7oIslPAYTUA?sub_confirmation=1" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://facebook.com/budots.media.ph" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://instagram.com/budotsmediaph" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.linkedin.com/company/budots" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://barts83eu.github.io/budotsmediaph-202606-fable5/" target="_blank" rel="noopener">Main site</a>
+    </div>
+    <div class="sub">© 2026 Budots Media Philippines · Founded by Bart Sakwerda</div>
+  </div>
 </footer>
 
 <script>
@@ -182,44 +198,7 @@ const V=[
 ["e_25EcopAEg","AIDA Freedive Maribago, Lapu-Lapu City","IDA Depth Championship coverage.","30 Dec 2025"],
 ["RxvXOF4HX_4","World Tourism Day 2025","Tourism celebration coverage.","30 Dec 2025"],
 ["2vJHzDurNLs","Ironman 2022 BTS — ADMRANCH FPV","Behind the scenes with FPV drone pilot.","30 Dec 2025"],
-["oxxMvogbUm4","NUSTAR 2025 Rhythm of Wellness","Wellness event at NUSTAR Resort Cebu.","30 Dec 2025"],
-["ZKwmGe5_SUg","Ironman 70.3 Cebu 2025","Triathlon coverage, Lapu-Lapu City.","30 Dec 2025"],
-["skCVJrWtvVA","Gordon Ramsay 'Street Burger' opening","Restaurant opening, Mactan New Town.","30 Dec 2025"],
-["e1NZkNjSTJg","DOT CV — FMA7 Tourism Product Dev Workshop","Department of Tourism Central Visayas workshop.","29 Dec 2025"],
-["lfaGsR7Bolo","DOT7 Eskrimadors circuit preview","Filipino martial arts tourism circuit preview.","29 Dec 2025"],
-["WbLyD3Y0w7U","DOT 7 Eskrima Circuits in Cebu (32 min)","Client: Department of Tourism Region 7. Full documentary.","28 Dec 2025"],
-["PobjNrDMUyY","Philippines Outrigger Canoe Club Mactan","Paddling community feature.","28 Dec 2025"],
-["xgkJGJyDW1M","2021 Paddle Forward Cebu — Mary Grace Ferrer RIP","Remembrance paddling video.","28 Dec 2025"],
-["DJWQnoGpL-U","Abanico LapuLapu practice BTS","Martial arts practice behind the scenes.","28 Dec 2025"],
-["YwtA5g4JoBc","JGMAC Martial Arts","Martial arts feature.","28 Dec 2025"],
-["lbvyyvUQqy8","Aboitiz Foundation relief distribution, Liloan","P8.5M home recovery assistance after Typhoon Tino.","23 Dec 2025"],
-["iLPi-ZLEjU8","Gordon Ramsay Fish and Chips opening","Mactan New Town restaurant opening 2025.","12 Dec 2025"],
-["Zc1lcq3D0pw","Concentrix annual awards 2024","Call center awards night coverage.","12 Dec 2025"],
-["PiOBAKndMUU","Mactan New Town food festival — Lechon","Regional Filipino food festival.","12 Dec 2025"],
-["-oHCiaGkJfI","Gen AI video model comparison","Generative AI lab experiment.","12 Dec 2025"],
-["0bDWIP12HhI","Arnis Grand Master Bobby Taboada","Balintawak eskrima legend in Cebu.","12 Dec 2025"],
-["E69p9VkLxcg","Consolacion city fiesta and run 2025","City fiesta and fun run coverage.","15 Oct 2025"],
-["mrvkq8KhAtg","NUSTAR Wellness Festival 2025","Resort wellness festival.","30 Sep 2025"],
-["VRWsK5za8jo","JPARK Resort Maribago & Cebu Province","Resort promo 2025.","30 Sep 2025"],
-["oJb00SfNlqA","FOUNDEVER Sportsfest 2025","Corporate sports event, for Green Concepts and Events.","7 May 2025"],
-["xcUF4DgI2cU","DIVE7 2025 Scuba Festival, Asturias — Day 2","DOT dive tourism festival.","26 Apr 2025"],
-["JX7uDGRKJQw","POCC + LA Dragon Boat — Caohagan Outreach","Island outreach with LA Dragon Boat team.","25 Apr 2025"],
-["EuSijGdkPAE","DIVE7 Festival, Asturias Cebu","New dive destination launch.","24 Apr 2025"],
-["5YziSDVuKjw","JPARK Triton Hall — FPV fly-through","Event venue FPV drone tour.","4 Mar 2025"],
-["ffDiRQ6_TpI","Cebu Bon Odori Japanese Festival","Japanese cultural festival in Cebu.","2 Mar 2025"],
-["cPAdPVe0gf8","Galo Grill, JPark Maribago","Client food & hospitality video.","21 Feb 2025"],
-["hvg9mpRAb-Q","CONDUENT Rocks staff party","Corporate year-end event.","14 Jan 2025"],
-["ImAyDc1nc98","3D models from Cebu (Gaussian Splatting)","3DGS: Sinulog, CCLEX bridge, MV Diamond Highway.","3 Jan 2025"],
-["AnL27naRtEs","Generative AI company in Cebu","AI-native media production showcase.","3 Jan 2025"],
-["3IVMHmBJodA","MCIA staff & customer service 2024","Mactan-Cebu International Airport feature.","30 Nov 2024"],
-["rQPMPNidTig","DOT R7 Filipino Martial Arts 2022–23","Department of Tourism programme video.","15 Nov 2024"],
-["3mMOQJjyGlE","DIVE 7 Festival 2024, Apo Island","Dive festival, Negros Oriental.","5 Aug 2024"],
-["Kj6RbPfm8WY","Brides at Triton Wedding Expo 2024","Wedding expo at JPark Hotel & Resort.","7 Jul 2024"],
-["mGS1IYyqe-4","Podcast: Ferchide Canturias × KaLami Cebu","Property development in Cebu, 40 min.","7 Jul 2024"],
-["p9xcJI0HsNQ","36th UN Tourism Commission, Shangri-La Mactan","With PBBM, DOT Sec. Frasco, UN Tourism SG.","6 Jul 2024"],
-["qq8AD0V2cxI","Triton Expo ribbon cutting — Megan Young","Celebrity ribbon cutting, wedding expo.","6 Jul 2024"],
-["veJkUtlEvTw","Badian, Kawasan Falls promo","South Cebu tourism promo for DOT.","9 May 2024"],
-["UP_qR6-cI0U","Jpark promo video 2023","Resort promo produced 2023.","7 Jul 2023"]
+["oxxMvogbUm4","NUSTAR 2025 Rhythm of Wellness","Wellness event at NUSTAR Resort Cebu.","30 Dec 2025"]
 ];
 const S=[
 ["snoBz6h7aN8","EPSON opening Cebu branch 2026","Corporate opening.","10 Jul 2026"],
@@ -231,72 +210,14 @@ const S=[
 ["QDNgth5-YUU","Res Toe Run 2025","Shoe shop reel.","30 Dec 2025"],
 ["VIT7AkrM0O0","Cebu Island Hopping","Tourism client reel.","30 Dec 2025"],
 ["0cctTER1j7Y","JPARK Resort shoot BTS","Behind the scenes.","30 Dec 2025"],
-["7MpvJfMp6cM","Club Cebu Island Hopping promo","Tourism promo.","30 Dec 2025"],
-["gjJ3x1tSXQQ","Maribago freediving (KR)","With Double K Academy & AIDA Lapu-Lapu.","28 Dec 2025"],
-["IafnDdU4yKU","Cebu 3D isometric icon","3D design experiment.","1 Dec 2025"],
-["PEAhi8oggBU","Grace 'Plank G' RIP — POCC remembrance","Community remembrance.","28 Oct 2025"],
-["LeF0sEYUVfI","DEEP ROBOTICS DR02 premiere","First IP66 waterproof industrial humanoid.","9 Oct 2025"],
-["gOTk_DWsS2w","ResToeRun shoe shop Cebu","Retail reel.","9 Oct 2025"],
-["xYSdC9Xf3Mc","DIVE7 Festival 2023","Dive festival throwback.","9 Oct 2025"],
-["fy5aI7YgXY0","Karolina Stankiewicz, Dubai","Surf model with Filipino flag.","7 Jun 2025"],
-["vdigBeRdAMk","'No Pet Left Behind'","Pet advocacy spot.","23 May 2025"],
-["ZhhthJPYkMs","FOUNDEVER Cebu Sportsfest 2025","Corporate sports short.","7 May 2025"],
-["Ql1Vzlx2NN4","Pastry chef at JPARK","Hospitality feature.","19 Apr 2025"],
-["qOMhGtBs0TI","JPARK drink photography","Close-up beverage shoot.","19 Apr 2025"],
-["kZO_dJkIAqE","BUDOTS AI — Filipino genAI app","First Filipino #genai app.","18 Apr 2025"],
-["RuzEvakojtE","AMALFI Cebu SRP promo","Property promo.","11 Apr 2025"],
-["ZJEZEQ_CuuU","JPARK Brides at Triton expo","Wedding expo.","4 Mar 2025"],
-["aqcf8zPa_sI","JPARK Triton event hall","1,447 m² ballroom, capacity 2,000.","4 Mar 2025"],
-["efzhRv-GLYw","Happy Birthday Whang-Od — 8K","Legendary Kalinga tattoo artist.","19 Feb 2025"],
-["7T-WvdViZW8","Chinese New Year 蛇年","Year of the Snake greeting.","30 Jan 2025"],
-["udeTXvTdVgg","PH Tourism Badian — zipline","DOT adventure series.","22 Jan 2025"],
-["B6vtCeAtyn0","PH Tourism Badian — underwater","DOT adventure series.","22 Jan 2025"],
-["BpiHRgDguQg","PH Tourism Badian — hiking","DOT adventure series.","22 Jan 2025"],
-["XOSkT65Los8","PH Tourism Badian — canyoneering","DOT adventure series.","22 Jan 2025"],
-["-hldbzhiRpY","Mission: Confidential (genAI)","GenAI teledrama experiment.","22 Jan 2025"],
-["0N9S0ljUgUo","Drone reel (a)","Aerial showreel.","10 Jan 2025"],
-["AYY9lOpVbg8","Drone reel (b)","Aerial showreel.","10 Jan 2025"],
-["Sdw07ICUzBo","2024 drone reel c","Aerial showreel.","10 Jan 2025"],
-["pZ5LukMjsqA","2024 drone reel","Aerial showreel.","10 Jan 2025"],
-["3aMQO55OZ_s","Paro G — motion detection dance","Budots music + CV motion tracking.","9 Jan 2025"],
-["tRLTQNaf1tY","Teledrama: Sarah vs Olga","Satire short.","9 Jan 2025"],
-["7coXczsgI98","Aerial media reel","Showreel.","9 Jan 2025"],
-["vC97JjCWalU","Event reel","—","8 Jan 2025"],
-["HYev7mSrQwM","Event reel","—","8 Jan 2025"],
-["c-s3N8J_q_s","Event reel","—","8 Jan 2025"],
-["mCiNn3A7cLo","JPARK Maribago NYE party","New Year's party.","6 Jan 2025"],
-["DPNo4-IjCqE","Orlando drone show disaster","Drone collision news clip.","6 Jan 2025"],
-["N-FUPGnNx1s","genAI in politics","Realistic gen-AI demo.","6 Jan 2025"],
-["2qUyF73KKkw","Reel 2024","Year showreel.","4 Jan 2025"],
-["WPnBs3cmGeQ","2020 longboard fest 2","Lapu-Lapu throwback.","24 Dec 2024"],
-["wR0RaAAUWMI","2020 longboard fest 1","Lapu-Lapu throwback.","24 Dec 2024"],
-["lGei9-jigcA","Kalanggaman Island","Island paradise.","23 Dec 2024"],
-["nFXx-v89w4M","Noveau Camiguin p3","Travel reel.","18 Dec 2024"],
-["v7XKA0UKnRY","Cebu United dragonboat 2024","Team feature.","21 Nov 2024"],
-["Y06D7EL9q-o","Outdoors Summit CV 2024","DOT event.","20 Nov 2024"],
-["aX04Nr4NrUo","Visit Bohol — JPark Panglao","Client: JPark Alona Beach Panglao.","15 Nov 2024"],
-["XuyzmgI90ak","Galo Grill chefs story","JPark hospitality.","8 Sep 2024"],
-["g4qRn18EKCY","Watersports at JPark Maribago","Watersports reel.","7 Sep 2024"],
-["hXeBRrlEeq0","Pasigarbo queens — Badian","Festival queens.","26 Aug 2024"],
-["gl6fNMeXIb0","Wedding Expo JPARK Mactan","Expo coverage.","7 Jul 2024"],
-["tE4kIr9O-8c","range999 — way usiki MV","Music video, Cebu.","5 Jun 2024"],
-["mMDDkYSGN4g","PH Tourism 2024 Badian","South Cebu.","11 May 2024"],
-["8j_0Q2WZNcQ","FPV flying CCLEX 2022","Bridge FPV.","5 May 2024"],
-["6yTmXAFg7m4","Fire dance at JPARK 2024","Resort entertainment.","5 May 2024"],
-["QlwtmqoXMqU","BYD dealership opening Cebu","EV brand launch.","5 May 2024"],
-["ivRLsi7Rv1I","Seahorse Houseboats — ZANA outing","Yacht outing.","25 Apr 2024"],
-["wqYAdi7A_OI","San Remigio motocross","FPV: Marlon Oplando.","25 Apr 2024"],
-["TCSSUxl11T0","Longboard Cebu SRP","During Dragonboat Festival.","8 Jan 2024"],
-["SsYdO0h8q_w","Father's Day JPark × Harley-Davidson","Fine dining event.","20 Jun 2023"],
-["-AU943LAuwg","Eskrima Entry — painting","Art piece.","22 May 2023"]
+["7MpvJfMp6cM","Club Cebu Island Hopping promo","Tourism promo.","30 Dec 2025"]
 ];
-const INIT=12;
-let vLimit=INIT,sLimit=INIT,term='';
+const INIT=12; let vLimit=INIT,sLimit=INIT,term='';
 function card(i,kind){
 const url=kind==='short'?`https://youtube.com/shorts/${i[0]}`:`https://youtu.be/${i[0]}`;
-return `<div class="card"><a href="${url}" target="_blank" rel="noopener"><img loading="lazy" src="https://img.youtube.com/vi/${i[0]}/hqdefault.jpg" alt="${i[1].replace(/"/g,'&quot;')}"></a>
-<div class="body"><div class="title"><a href="${url}" target="_blank" rel="noopener">${i[1]}</a></div>
-<div class="desc">${i[2]}</div><div class="date">${i[3]}</div></div></div>`;
+return `<article class="card"><a href="${url}" target="_blank" rel="noopener" aria-label="${i[1]}"><img loading="lazy" src="https://img.youtube.com/vi/${i[0]}/hqdefault.jpg" alt="${i[1]}"></a>
+<div class="body"><h3 class="title"><a href="${url}" target="_blank" rel="noopener">${i[1]}</a></h3>
+<p class="desc">${i[2]}</p><time class="date">${i[3]}</time></div></article>`;
 }
 function render(){
 const f=a=>a.filter(i=>(i[1]+' '+i[2]).toLowerCase().includes(term));
@@ -305,19 +226,16 @@ document.getElementById('vgrid').innerHTML=v.slice(0,vLimit).map(i=>card(i,'vide
 document.getElementById('sgrid').innerHTML=s.slice(0,sLimit).map(i=>card(i,'short')).join('');
 document.getElementById('vmore').style.display=v.length>vLimit?'block':'none';
 document.getElementById('smore').style.display=s.length>sLimit?'block':'none';
-requestAnimationFrame(()=>document.querySelectorAll('.card').forEach((c,k)=>setTimeout(()=>c.classList.add('in'),Math.min(k*30,400))));
+requestAnimationFrame(()=>document.querySelectorAll('.card').forEach((c,k)=>setTimeout(()=>c.classList.add('in'),Math.min(k*35,450))));
 }
 document.getElementById('q').addEventListener('input',e=>{term=e.target.value.toLowerCase();vLimit=sLimit=term?999:INIT;render()});
 document.getElementById('vmore').onclick=()=>{vLimit=999;render()};
 document.getElementById('smore').onclick=()=>{sLimit=999;render()};
 render();
-/* client logos - budotsmediaph-cdn */
+/* clients */
 const CDN='https://raw.githubusercontent.com/budotsmediaph/budotsmediaph-cdn/main/public/';
-const LOGOS=[["department-tourism-philippines-bw-logo.png","Philippines Department of Tourism","https://tourism.gov.ph"],["budotdsmediaphilippines-bw-logo-jpark-resort.png","JPark Island Resort & Waterpark","https://www.jparkislandresort.com"],["nustar-resort-casino-logo-bw.png","NUSTAR Resort & Casino","https://www.nustar.ph"],["megaworld-lgoo-bw.png","Megaworld","https://www.megaworldcorp.com"],["mactan-new-town-logo-bw.png","The Mactan Newtown","https://www.themactannewtown.com"],["savoy-hotel-mactan-logo.png","Savoy Hotel Mactan Newtown","https://www.savoyhotelmactan.com.ph"],["belmont-hotel-mactan.png","Belmont Hotel Mactan","https://www.belmonthotelmactan.com.ph"],["nouveau-resort-camiguin.png","Nouveau Resort Camiguin","https://www.nouveauresort.com"],["brides-of-triton-logo-bw.png","The Brides at Triton Wedding Expo","https://www.jparkislandresort.com"],["byd-cars-logo.png","BYD Cars Philippines","https://www.bydcarsphilippines.com"],["harldeydavidson-logo-philippines-budotsmedia.png","Harley-Davidson of Cebu","https://www.harley-davidson.com/ph/en/index.html"],["budotsmedia-philippines-triumph-motors.png","Triumph Motorcycles","https://www.triumphmotorcycles.ph"],["cclex-logo-bw.png","CCLEX","https://www.cclex.com.ph"],["philippines-municipality-cordova-logo-bw-budtsmediaphilippines.png","Municipality of Cordova","https://www.cordova.gov.ph"],["aboitiz-foundation-philippines.png","Aboitiz Foundation","https://aboitizfoundation.org"],["jpomrganchase-logo-bw.png","JPMorganChase","https://www.jpmorganchase.com"],["accenture-bw-logo.png","Accenture","https://www.accenture.com/ph-en"],["dexcom-logo-bw.png","Dexcom","https://www.dexcom.com"],["ascendion-logo-bw.png","Ascendion","https://ascendion.com"],["conduent-logo.png","Conduent","https://www.conduent.com"],["foundever-logo-bw.png","Foundever","https://foundever.com"],["aetrex-logo-bw.png","Aetrex","https://www.aetrex.com"],["condura-logo-bw.png","Condura","https://condura.ph"],["budotsmedia-paramout-life-insurance.png","Paramount Life & General Insurance","https://www.paramount.com.ph"],["gordon-ramsey-fish-chips-logo.png","Gordon Ramsay Fish & Chips","https://www.gordonramsayrestaurants.com"],["budotsmediaph-gordonramsey-streetburger.png","Street Burger by Gordon Ramsay","https://www.gordonramsayrestaurants.com/street-burger/"],["odv-creative.png","ODV Creative","https://odvcreative.com"],["haejok-hopping-philippines-logo-bw.png","Haejeok Hopping","https://www.facebook.com/Heajeok2030/"],["club-cebu-hopping-logo.png","Club Cebu Island Hopping","https://github.com/budotsmediaph/budotsmediaph-cdn"],["budotsmediaph-behotelresorts.png","Be Hotels & Resorts","https://github.com/budotsmediaph/budotsmediaph-cdn"],["dextra-philippines-logo-budotsmediaph.png","Dextra Philippines","https://github.com/budotsmediaph/budotsmediaph-cdn"],["asiavox-logo-budotsmedia.gif","Asiavox","https://github.com/budotsmediaph/budotsmediaph-cdn"]];
-document.getElementById('lgrid').innerHTML=LOGOS.map(function(l){return '<a href="'+l[2]+'" target="_blank" rel="noopener" title="'+l[1]+'"><img loading="lazy" src="'+CDN+l[0]+'" alt="'+l[1]+'"></a>'}).join('');
-/* parallax */
-const layers=document.querySelectorAll('.layer[data-speed]');
-addEventListener('scroll',()=>{const y=scrollY;layers.forEach(l=>{const s=parseFloat(l.dataset.speed);const r=l.parentElement.getBoundingClientRect();l.style.transform=`translateY(${(r.top)*s*-1}px)`})},{passive:true});
+const LOGOS=[["department-tourism-philippines-bw-logo.png","DOT Philippines","https://tourism.gov.ph"],["budotdsmediaphilippines-bw-logo-jpark-resort.png","JPark Island Resort","https://www.jparkislandresort.com"],["nustar-resort-casino-logo-bw.png","NUSTAR","https://www.nustar.ph"],["megaworld-lgoo-bw.png","Megaworld","https://www.megaworldcorp.com"],["mactan-new-town-logo-bw.png","Mactan Newtown","https://www.themactannewtown.com"],["savoy-hotel-mactan-logo.png","Savoy Hotel","https://www.savoyhotelmactan.com.ph"],["belmont-hotel-mactan.png","Belmont Hotel","https://www.belmonthotelmactan.com.ph"],["byd-cars-logo.png","BYD Cars","https://www.bydcarsphilippines.com"],["harldeydavidson-logo-philippines-budotsmedia.png","Harley-Davidson","https://www.harley-davidson.com/ph/en/index.html"],["cclex-logo-bw.png","CCLEX","https://www.cclex.com.ph"],["aboitiz-foundation-philippines.png","Aboitiz Foundation","https://aboitizfoundation.org"],["dexcom-logo-bw.png","Dexcom","https://www.dexcom.com"],["foundever-logo-bw.png","Foundever","https://foundever.com"],["condura-logo-bw.png","Condura","https://condura.ph"],["gordon-ramsey-fish-chips-logo.png","Gordon Ramsay","https://www.gordonramsayrestaurants.com"]];
+document.getElementById('lgrid').innerHTML=LOGOS.map(l=>'<a href="'+l[2]+'" target="_blank" rel="noopener" title="'+l[1]+'"><img loading="lazy" src="'+CDN+l[0]+'" alt="'+l[1]+'"></a>').join('');
 </script>
 </body>
 </html>
