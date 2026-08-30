@@ -3,239 +3,469 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Budots Media Philippines — Film, Flight & AI</title>
-<meta name="description" content="Event videography, drone/FPV, AI & 3D production — Cebu, Philippines. Full video library.">
+<title>1521 — The Battle of Mactan & Arrival of Magellan in Cebu | Budots Media</title>
+<meta name="description" content="Chronological visual history of Ferdinand Magellan's arrival in Cebu and the Battle of Mactan, April 27 1521. A cinematic slideshow by Budots Media Philippines, Lapu-Lapu City.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,600;1,400&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ink:#09090b;
+  --ink:#07080a;
+  --ink-2:#101216;
   --paper:#f4f1ea;
+  --paper-2:#c8c2b3;
   --gold:#d4a843;
-  --cream:#faf8f5;
-  --gray:#8892a6;
+  --gold-2:#a67c2a;
+  --line:rgba(255,255,255,.08);
+  --line-2:rgba(255,255,255,.14);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scrollbar-color:#333 var(--ink)}
-body{font-family:'Inter',system-ui,sans-serif;background:var(--ink);color:var(--paper);overflow-x:hidden;line-height:1.55}
+html{scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:var(--gold) var(--ink)}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--ink);color:var(--paper);overflow-x:hidden;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
 ::selection{background:var(--gold);color:#000}
 
-/* Typography */
-.serif{font-family:'Cormorant Garamond',Georgia,serif}
-h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:300;letter-spacing:-.035em;line-height:.92;text-wrap:balance}
+/* Progress */
+#progress{position:fixed;top:0;left:0;height:2px;background:var(--gold);width:0;z-index:100;transition:width .1s linear}
+
+/* Nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:18px 5vw;mix-blend-mode:difference}
+nav .brand{font-family:'Cormorant Garamond',serif;font-size:22px;letter-spacing:.02em;font-weight:300}
+nav .brand b{font-weight:600;color:var(--gold)}
+nav .links{display:flex;gap:28px;align-items:center;font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+nav .links a{text-decoration:none;opacity:.8;transition:opacity .2s}
+nav .links a:hover{opacity:1}
+nav .dot{width:8px;height:8px;border-radius:50%;background:var(--gold);display:inline-block;box-shadow:0 0 12px var(--gold)}
 
 /* Hero */
-.hero{min-height:100vh;position:relative;display:grid;place-items:center;overflow:hidden;background:radial-gradient(1200px 800px at 20% 30%,#1a1a2e 0%,transparent 60%),radial-gradient(1000px 700px at 80% 80%,#142b3a 0%,transparent 60%),var(--ink)}
-.hero::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 40px,rgba(255,255,255,.015) 40px 41px);pointer-events:none;opacity:.6}
-.hero-inner{position:relative;z-index:2;padding:4vw;text-align:center;max-width:1200px}
-.hero h1{font-size:clamp(56px,12vw,180px);margin-bottom:1.5rem;text-wrap:balance}
-.hero h1 span{display:block;color:var(--gold);font-style:italic;font-weight:400}
-.hero p{font-size:clamp(16px,1.8vw,24px);color:var(--gray);max-width:640px;margin:0 auto;line-height:1.7}
-.hero-cta{margin-top:3rem;display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 32px;border-radius:100px;text-decoration:none;font-weight:600;font-size:15px;transition:transform .25s ease,background .25s;color:var(--paper);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(6px);background:rgba(255,255,255,.06)}
-.btn:hover{transform:translateY(-3px);background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.25)}
-.btn.primary{background:var(--gold);color:#0a0a0a;border-color:var(--gold)}
-.btn.primary:hover{background:#c2983c;border-color:#c2983c}
-.scroll{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);color:var(--gray);font-size:11px;letter-spacing:.2em;text-transform:uppercase;animation:bob 2.4s ease infinite}
-@keyframes bob{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(10px)}}
+.hero{position:relative;min-height:100vh;display:grid;place-items:center;overflow:hidden;background:var(--ink)}
+.hero-bg{position:absolute;inset:0;z-index:0}
+.hero-bg img{width:100%;height:100%;object-fit:cover;opacity:.35;filter:saturate(.3) contrast(1.1)}
+.hero-bg::after{content:'';position:absolute;inset:0;background:radial-gradient(1200px 700px at 50% 20%,rgba(7,8,10,.1) 0%,var(--ink) 75%),linear-gradient(180deg,rgba(7,8,10,.2),var(--ink))}
+.hero-inner{position:relative;z-index:1;text-align:center;padding:12vh 5vw 8vh;max-width:1100px}
+.kicker{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.35em;text-transform:uppercase;color:var(--gold);margin-bottom:24px}
+.hero h1{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(80px,18vw,240px);line-height:.85;letter-spacing:-.06em}
+.hero h1 em{font-style:italic;font-weight:400;color:var(--gold);display:block;font-size:.62em;letter-spacing:-.04em;margin-top:.1em}
+.hero-sub{margin:28px auto 0;max-width:620px;font-size:clamp(16px,1.6vw,20px);color:var(--paper-2);line-height:1.7;font-weight:300}
+.hero-meta{margin-top:48px;display:flex;justify-content:center;gap:36px;flex-wrap:wrap;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:#7a7670}
+.hero-meta span{border:1px solid var(--line-2);padding:8px 14px;border-radius:100px}
+.scroll-hint{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:10px;color:#6a6763;font-size:10px;letter-spacing:.25em;text-transform:uppercase}
+.scroll-hint i{width:1px;height:42px;background:linear-gradient(180deg,#fff,transparent);display:block;animation:grow 2.2s ease infinite}
+@keyframes grow{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}50.1%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 
-/* Sections */
-section{position:relative;padding:140px 5vw;overflow:hidden}
+/* Intro */
+.intro{padding:120px 5vw 80px;background:var(--ink);position:relative}
 .wrap{max-width:1280px;margin:0 auto}
-.kicker{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:14px;font-weight:600}
-h2{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(36px,5.5vw,80px);font-weight:300;line-height:1.05;margin-bottom:1.2rem;letter-spacing:-.03em;text-wrap:balance}
-h2 em{color:var(--gold);font-style:italic;font-weight:400}
-.lead{font-size:clamp(16px,1.4vw,20px);color:#b0a99e;max-width:720px;line-height:1.7}
+.intro-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:8vw;align-items:start}
+.intro h2{font-family:'Cormorant Garamond',serif;font-size:clamp(36px,4.8vw,72px);font-weight:300;line-height:.95;letter-spacing:-.03em;margin-bottom:28px}
+.intro h2 em{color:var(--gold);font-style:italic}
+.intro p{color:var(--paper-2);font-size:17px;line-height:1.85;font-weight:300;margin-bottom:18px}
+.intro p strong{color:var(--paper);font-weight:500}
+.map-box{position:sticky;top:100px;background:var(--ink-2);border:1px solid var(--line);border-radius:20px;padding:22px;overflow:hidden}
+.map-box svg{width:100%;height:auto}
+.map-box .cap{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#7a7670;margin-top:14px;text-align:center}
 
-/* About */
-#about{background:linear-gradient(180deg,var(--ink) 0%,#0c0f14 40%,#0f1218 100%);position:relative}
-.blob{position:absolute;border-radius:50%;filter:blur(120px);opacity:.35;pointer-events:none;z-index:0}
-.blob.b1{width:600px;height:600px;background:#1a3a52;top:-200px;right:-160px}
-.blob.b2{width:500px;height:500px;background:#2a1f0a;bottom:-180px;left:-140px}
-.stats{margin-top:60px;display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px}
-.stat{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:28px 20px;text-align:center;backdrop-filter:blur(8px)}
-.stat b{display:block;font-size:36px;color:var(--gold);font-family:'Cormorant Garamond',serif;font-weight:300}
-.stat span{color:#8892a6;font-size:13px;display:block;margin-top:6px}
+/* Slideshow - main experience */
+#chronology{background:#0a0c10;border-top:1px solid var(--line);position:relative}
+.chrono-header{padding:80px 5vw 36px;display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:20px;border-bottom:1px solid var(--line)}
+.chrono-header h2{font-family:'Cormorant Garamond',serif;font-size:clamp(32px,4vw,56px);font-weight:300;line-height:1}
+.chrono-controls{display:flex;gap:10px;align-items:center}
+.btn-icon{width:44px;height:44px;border-radius:50%;border:1px solid var(--line-2);background:rgba(255,255,255,.04);color:var(--paper);display:grid;place-items:center;cursor:pointer;transition:all .2s}
+.btn-icon:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25);transform:translateY(-1px)}
+.btn-pill{padding:12px 20px;border-radius:100px;border:1px solid var(--line-2);background:rgba(255,255,255,.04);color:var(--paper);font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.15em;text-transform:uppercase;cursor:pointer;transition:all .2s}
+.btn-pill:hover{background:var(--gold);color:#000;border-color:var(--gold)}
+.btn-pill.active{background:var(--gold);color:#000;border-color:var(--gold)}
 
-/* Videos */
-#videos{background:#0a0c10;position:relative}
-#videos::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,#ffffff15,transparent)}
-.controls{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0 36px}
-.controls input{flex:1;min-width:260px;padding:14px 22px;border-radius:50px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);color:var(--paper);font-size:15px;outline:none;font-family:inherit;transition:border-color .2s}
-.controls input:focus{border-color:var(--gold)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px}
-.card{background:#0f1115;border:1px solid rgba(255,255,255,.06);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;transition:transform .3s ease,background .3s,border-color .3s;opacity:0;transform:translateY(30px)}
-.card.in{opacity:1;transform:translateY(0);transition:opacity .6s ease,transform .6s ease,border-color .3s}
-.card:hover{transform:translateY(-8px);border-color:rgba(255,255,255,.2);background:#12141a}
-.card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;transition:transform .4s ease;background:#08090c}
-.card:hover img{transform:scale(1.03)}
-.card .body{padding:20px 22px;display:flex;flex-direction:column;gap:8px;flex:1}
-.card .title{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:18px;line-height:1.25}
-.card .title a{text-decoration:none;color:var(--paper);transition:color .2s}
-.card .title a:hover{color:var(--gold)}
-.card .desc{font-size:13.5px;color:#9a948e;flex:1;line-height:1.55}
-.card .date{font-size:12px;color:#5c636a;text-transform:uppercase;letter-spacing:.06em}
-.more{margin:48px auto 0;display:block;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:var(--paper);padding:14px 36px;border-radius:50px;font-size:15px;cursor:pointer;font-family:inherit;font-weight:600;transition:all .25s}
-.more:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25);transform:translateY(-2px)}
+/* Layout for slideshow */
+.slideshow-wrap{display:grid;grid-template-columns:58% 42%;min-height:92vh;position:relative}
+@media(max-width:980px){.slideshow-wrap{grid-template-columns:1fr}.intro-grid{grid-template-columns:1fr}.map-box{position:relative;top:0}}
 
-/* Shorts */
-#shorts{background:linear-gradient(180deg,#0f1218 0%,#1a1610 50%,#12100b 100%);position:relative}
-#shorts .kicker{color:#d4a843}
-#shorts h2{color:#f4f1ea}
-#shorts h2 em{color:#c2983c}
-#shorts .card{background:#151210;border-color:rgba(255,255,255,.06)}
-#shorts .card:hover{background:#1a1810;border-color:rgba(255,255,255,.2)}
-#shorts .more{background:#2a2415;border-color:rgba(255,255,255,.15)}
+.viewer{position:sticky;top:0;height:100vh;overflow:hidden;background:#060709;display:flex;flex-direction:column}
+.viewer-img{position:relative;flex:1;overflow:hidden}
+.viewer-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .8s ease,transform 1.2s ease}
+.viewer-img img.active{opacity:1;transform:scale(1)}
+.viewer-img::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.7) 100%);pointer-events:none}
+.viewer-bar{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:#0a0c10;border-top:1px solid var(--line);font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#8a8783}
+.viewer-bar .count{color:var(--gold)}
+.thumbs{display:flex;gap:8px;overflow:auto;padding:12px 16px;background:#0a0c10;border-top:1px solid var(--line);scrollbar-width:none}
+.thumbs::-webkit-scrollbar{display:none}
+.thumb{width:88px;height:56px;border-radius:8px;overflow:hidden;flex:0 0 auto;border:2px solid transparent;opacity:.55;cursor:pointer;transition:all .25s;position:relative}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb.active{border-color:var(--gold);opacity:1;transform:translateY(-2px)}
+.thumb:hover{opacity:1}
 
-/* Clients */
-#clients{background:#0d0e11;position:relative}
-#clients .kicker{color:var(--gold)}
-.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
-.lgrid a{background:#121215;border:1px solid rgba(255,255,255,.06);border-radius:14px;padding:22px;display:flex;align-items:center;justify-content:center;transition:transform .2s,background .2s,border-color .2s;min-height:100px;text-decoration:none}
-.lgrid a:hover{transform:scale(1.04);background:#16171a;border-color:rgba(255,255,255,.15)}
-.lgrid img{max-width:100%;max-height:50px;object-fit:contain;filter:grayscale(100%) contrast(1.2);opacity:.85;transition:opacity .2s}
-.lgrid a:hover img{opacity:1;filter:grayscale(60%) contrast(1.1)}
+.timeline-pane{position:relative;background:var(--ink);border-left:1px solid var(--line);overflow:auto}
+.timeline-line{position:absolute;left:38px;top:0;bottom:0;width:1px;background:linear-gradient(180deg,var(--line),var(--line-2),var(--line));z-index:0}
+@media(max-width:980px){.timeline-pane{border-left:none;border-top:1px solid var(--line)}.timeline-line{left:28px}}
+
+.slide-card{position:relative;z-index:1;padding:42px 36px 42px 84px;border-bottom:1px solid var(--line);cursor:pointer;transition:background .3s}
+.slide-card:last-child{border-bottom:none}
+.slide-card:hover{background:rgba(255,255,255,.02)}
+.slide-card.active{background:rgba(212,168,67,.06)}
+.slide-card.active .dot-node{background:var(--gold);box-shadow:0 0 0 6px rgba(212,168,67,.15),0 0 18px var(--gold)}
+.slide-card .dot-node{position:absolute;left:30px;top:50px;width:16px;height:16px;border-radius:50%;background:#1a1d23;border:2px solid #2a2e36;transition:all .3s;z-index:2}
+@media(max-width:980px){.slide-card{padding:28px 20px 28px 64px}.slide-card .dot-node{left:20px}}
+
+.date-badge{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.date-badge .loc{color:#7a7670;letter-spacing:.12em}
+.slide-card h3{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:400;line-height:1.05;letter-spacing:-.02em;margin-bottom:12px}
+.slide-card h3 em{font-style:italic;color:var(--gold)}
+.slide-card p{color:var(--paper-2);font-size:15px;line-height:1.75;font-weight:300}
+.slide-card .facts{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px}
+.fact{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--line-2);padding:6px 10px;border-radius:100px;color:#9a9590}
+
+/* Quote */
+.quote-section{padding:120px 5vw;background:linear-gradient(180deg,#0a0c10,#101216);border-top:1px solid var(--line);text-align:center}
+.quote-section blockquote{max-width:860px;margin:0 auto;font-family:'Cormorant Garamond',serif;font-size:clamp(28px,3.8vw,52px);font-weight:300;line-height:1.15;letter-spacing:-.02em}
+.quote-section blockquote em{color:var(--gold);font-style:italic}
+.quote-section cite{display:block;margin-top:32px;font-family:'JetBrains Mono',monospace;font-style:normal;font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:#7a7670}
+
+/* Legacy */
+.legacy{padding:100px 5vw 120px;background:var(--ink);position:relative;overflow:hidden}
+.legacy-grid{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center}
+.legacy img{border-radius:20px;border:1px solid var(--line);width:100%;aspect-ratio:4/3;object-fit:cover}
+.legacy h2{font-family:'Cormorant Garamond',serif;font-size:clamp(36px,5vw,68px);font-weight:300;line-height:.95;letter-spacing:-.03em;margin-bottom:20px}
+.legacy p{color:var(--paper-2);font-size:17px;line-height:1.8;font-weight:300}
+@media(max-width:900px){.legacy-grid{grid-template-columns:1fr}}
 
 /* Footer */
-footer{background:#07080a;padding:120px 5vw 50px;text-align:center;position:relative;overflow:hidden}
-footer::before{content:'';position:absolute;top:-120px;left:50%;transform:translateX(-50%);width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,#3a2a15,#07080a 70%);opacity:.5;pointer-events:none}
-footer h3{font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(32px,5vw,60px);font-weight:300;line-height:1.05;margin-bottom:10px}
-footer p{color:#7a746d;margin-top:10px;font-size:15px}
-.socials{margin-top:36px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.socials a{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:var(--paper);text-decoration:none;padding:12px 26px;border-radius:50px;font-weight:600;font-size:14px;transition:all .2s}
-.socials a:hover{transform:translateY(-3px);background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2)}
-footer .sub{text-align:center;margin-top:40px;color:#555;font-size:13px}
+footer{padding:80px 5vw 50px;background:#050607;border-top:1px solid var(--line);text-align:center}
+footer h4{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:300;margin-bottom:12px}
+footer p{color:#6e6b67;font-size:14px}
+footer .links{margin-top:28px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+footer .links a{padding:10px 18px;border-radius:100px;border:1px solid var(--line-2);text-decoration:none;font-size:13px;transition:all .2s}
+footer .links a:hover{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.2)}
 
-/* Responsive */
-@media(max-width:640px){
-  section{padding:100px 5vw}
-  .grid{grid-template-columns:1fr}
-  .stats{grid-template-columns:1fr 1fr}
-}
+/* Lightbox */
+#lightbox{position:fixed;inset:0;z-index:200;background:rgba(5,6,7,.92);backdrop-filter:blur(12px);display:none;place-items:center;padding:5vw}
+#lightbox.open{display:grid}
+#lightbox img{max-width:92vw;max-height:88vh;border-radius:12px;border:1px solid rgba(255,255,255,.12)}
+#lightbox .close{position:absolute;top:24px;right:24px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.06);color:#fff;display:grid;place-items:center;cursor:pointer}
 </style>
 </head>
 <body>
+<div id="progress"></div>
+<nav>
+  <div class="brand">BUDOTS <b>1521</b></div>
+  <div class="links">
+    <a href="#chronology">Chronology</a>
+    <a href="#legacy">Legacy</a>
+    <a href="library.html">Video Library</a>
+    <span class="dot"></span>
+  </div>
+</nav>
 
-<section class="hero" aria-label="Hero">
+<section class="hero">
+  <div class="hero-bg"><img src="images/1521/08-legacy.jpg" alt="Lapu-Lapu Shrine"></div>
   <div class="hero-inner">
-    <h1>Budots Media <span>Philippines</span></h1>
-    <p>Event films, drone cinematography, 3D mapping and generative AI — built in Cebu since 2014.</p>
-    <div class="hero-cta">
-      <a class="btn primary" href="#videos">Browse the library</a>
-      <a class="btn" href="#about">About the studio</a>
+    <div class="kicker">Lapu-Lapu City • Cebu • Philippines — April 27, 1521</div>
+    <h1>1521<em>Battle of Mactan</em></h1>
+    <p class="hero-sub">A chronological visual history of Ferdinand Magellan’s voyage to the Visayas, his arrival in Cebu, and the dawn battle where Datu Lapulapu defended Mactan — the first Filipino resistance.</p>
+    <div class="hero-meta">
+      <span>8 Chapter Slideshow</span>
+      <span>Historical Paintings</span>
+      <span>Budots Media Philippines</span>
     </div>
   </div>
-  <div class="scroll" aria-hidden="true">scroll ↓</div>
+  <div class="scroll-hint"><i></i>scroll to begin chronology</div>
 </section>
 
-<section id="about">
-  <div class="blob b1"></div><div class="blob b2"></div>
-  <div class="wrap">
-    <div class="kicker">About</div>
-    <h2>Stories the Philippines <em>deserves</em> to see.</h2>
-    <p class="lead">Founded by Bart Sakwerda during post-Haiyan rehabilitation — first in Budlaan, then Banilad, now a full production house in Lapu-Lapu City. We film, fly, map and animate. And we build AI: our priority is a sovereign Filipino-language model that speaks Cebuano and Tagalog natively.</p>
-    <div class="stats">
-      <div class="stat"><b>116+</b><span>videos published</span></div>
-      <div class="stat"><b>2014</b><span>founded in Cebu</span></div>
-      <div class="stat"><b>3</b><span>offices — PH · PL · UK</span></div>
-      <div class="stat"><b>AI · 3D</b><span>genAI & Gaussian splatting</span></div>
+<section class="intro">
+  <div class="wrap intro-grid">
+    <div>
+      <div class="kicker">Why this story matters here</div>
+      <h2>From a Spanish dream of spices to a <em>Filipino legend of freedom.</em></h2>
+      <p><strong>Budots Media is based in Lapu-Lapu City</strong>, on the very island where this happened. Every day we fly drones over the Mactan Channel that Magellan crossed.</p>
+      <p>On September 20, 1519, five ships left Spain to find a westward route to the Moluccas. Only one would return. But on the way, they would accidentally land in an archipelago they called <strong>Las Islas Filipinas</strong> — and change world history.</p>
+      <p>This site is a cinematic timeline built as a teaching tool: each painting depicts a key moment from primary sources — Pigafetta’s journal, the Ginés de Mafra account, and Cebuano oral history.</p>
+      <p style="margin-top:28px;color:#8a8783;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.15em;text-transform:uppercase">Tap any image to enlarge • Use ← → keys • Autoplay available</p>
+    </div>
+    <div class="map-box">
+      <svg viewBox="0 0 400 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M20 180 Q 90 60, 180 80 T 320 50" stroke="#d4a843" stroke-width="1.5" stroke-dasharray="6 6" opacity=".7"/>
+        <circle cx="20" cy="180" r="4" fill="#d4a843"/><text x="30" y="184" fill="#9a9590" font-size="9" font-family="JetBrains Mono">Sanlúcar 1519</text>
+        <circle cx="120" cy="95" r="3" fill="#fff" opacity=".6"/><text x="88" y="88" fill="#7a7670" font-size="8" font-family="JetBrains Mono">Strait 1520</text>
+        <circle cx="200" cy="85" r="3" fill="#fff" opacity=".6"/><text x="174" y="106" fill="#7a7670" font-size="8" font-family="JetBrains Mono">Pacific</text>
+        <circle cx="320" cy="50" r="5" fill="#d4a843"/><text x="264" y="38" fill="#d4a843" font-size="9" font-family="JetBrains Mono">Homonhon Mar 16 1521</text>
+        <circle cx="330" cy="72" r="3.5" fill="#fff"/><text x="338" y="74" fill="#c8c2b3" font-size="8" font-family="JetBrains Mono">Limasawa Mar 28</text>
+        <circle cx="340" cy="95" r="4" fill="#d4a843"/><text x="348" y="98" fill="#f4f1ea" font-size="9" font-family="JetBrains Mono">Cebu Apr 7</text>
+        <circle cx="350" cy="118" r="4.5" fill="#fff" stroke="#d4a843"/><text x="288" y="132" fill="#fff" font-size="9" font-family="JetBrains Mono">Mactan Apr 27 BATTLE</text>
+      </svg>
+      <div class="cap">Magellan’s route — 14,000 km • 2 years at sea</div>
+      <div style="margin-top:18px;padding-top:18px;border-top:1px solid rgba(255,255,255,.08);font-size:13px;color:#9a9590;line-height:1.6">
+        <strong style="color:#f4f1ea">Did you know?</strong> Magellan was killed in waist-deep water because his ships couldn’t get close — Mactan’s coral reefs kept the cannons too far. Lapulapu’s 1,500 warriors used the terrain.
+      </div>
     </div>
   </div>
 </section>
 
-<section id="videos" aria-label="Video library">
-  <div class="wrap">
-    <div class="kicker">Library</div>
-    <h2>Event films & <em>documentaries</em></h2>
-    <div class="controls"><input id="q" type="search" placeholder="Search everything… JPARK, DIVE7, drone, eskrima"></div>
-    <div class="grid" id="vgrid"></div>
-    <button class="more" id="vmore">Show all videos</button>
-  </div>
-</section>
-
-<section id="shorts" aria-label="Shorts">
-  <div class="wrap">
-    <div class="kicker">Short-form</div>
-    <h2>Reels & <em>shorts</em></h2>
-    <div class="grid" id="sgrid"></div>
-    <button class="more" id="smore">Show all shorts</button>
-  </div>
-</section>
-
-<section id="clients" aria-label="Clients">
-  <div class="wrap">
-    <div class="kicker">Partners</div>
-    <h2>Clients we've <em>filmed for</em></h2>
-    <div class="lgrid" id="lgrid"></div>
-  </div>
-</section>
-
-<footer aria-label="Footer">
-  <div class="wrap">
-    <h3>Let's shoot your next event.</h3>
-    <p>Cebu · Philippines — also present in Saudi Arabia & UK</p>
-    <div class="socials">
-      <a href="https://www.youtube.com/channel/UCq7YUYIdRcTE7oIslPAYTUA?sub_confirmation=1" target="_blank" rel="noopener">YouTube</a>
-      <a href="https://facebook.com/budots.media.ph" target="_blank" rel="noopener">Facebook</a>
-      <a href="https://instagram.com/budotsmediaph" target="_blank" rel="noopener">Instagram</a>
-      <a href="https://www.linkedin.com/company/budots" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://barts83eu.github.io/budotsmediaph-202606-fable5/" target="_blank" rel="noopener">Main site</a>
+<section id="chronology">
+  <div class="chrono-header wrap">
+    <div>
+      <div class="kicker">Chronological slideshow</div>
+      <h2>8 moments that changed Cebu</h2>
     </div>
-    <div class="sub">© 2026 Budots Media Philippines · Founded by Bart Sakwerda</div>
+    <div class="chrono-controls">
+      <button class="btn-icon" id="prevBtn" aria-label="Previous">‹</button>
+      <button class="btn-icon" id="nextBtn" aria-label="Next">›</button>
+      <button class="btn-pill" id="autoBtn">▶ Autoplay</button>
+    </div>
   </div>
+
+  <div class="slideshow-wrap">
+    <div class="viewer" id="viewer">
+      <div class="viewer-img" id="viewerImg">
+        <!-- images injected -->
+      </div>
+      <div class="viewer-bar">
+        <span id="viewerTitle">Loading chronology…</span>
+        <span class="count" id="viewerCount">1 / 8</span>
+      </div>
+      <div class="thumbs" id="thumbs"></div>
+    </div>
+
+    <div class="timeline-pane" id="timelinePane">
+      <div class="timeline-line"></div>
+      <!-- cards injected -->
+    </div>
+  </div>
+</section>
+
+<section class="quote-section">
+  <div class="wrap">
+    <blockquote>“They did not want to be our friends. The chief of Matan would not obey the King of Spain. <em>We went to Matan to burn their village.</em>”</blockquote>
+    <cite>— Antonio Pigafetta, Magellan’s chronicler, Journal 1521</cite>
+  </div>
+</section>
+
+<section class="legacy" id="legacy">
+  <div class="wrap legacy-grid">
+    <img src="images/1521/08-legacy.jpg" alt="Lapu-Lapu monument">
+    <div>
+      <div class="kicker">Legacy in Lapu-Lapu City</div>
+      <h2>Where we film today is where <em>history stood.</em></h2>
+      <p>Magellan died on April 27, 1521. Rajah Humabon later poisoned the remaining Spaniards. Only 18 of the original 270 men returned to Spain in 1522 aboard Victoria, completing the first circumnavigation.</p>
+      <p>Lapulapu became the first Filipino hero — his kampilan raised not against progress, but against colonization. Today his 20-meter bronze statue faces the sea in Punta Engaño, Mactan, where Budots Media shoots every week.</p>
+      <p style="margin-top:24px"><strong style="color:var(--gold)">Visit:</strong> Lapu-Lapu Shrine, Liberty Shrine, Magellan Marker — 15 minutes from our studio.</p>
+      <div style="margin-top:32px;display:flex;gap:12px;flex-wrap:wrap">
+        <a href="https://en.wikipedia.org/wiki/Battle_of_Mactan" target="_blank" rel="noopener" class="btn-pill" style="text-decoration:none">Read full history</a>
+        <a href="library.html" class="btn-pill" style="text-decoration:none;background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14);color:#fff">Watch Cebu films →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <h4>Budots Media Philippines — Film, Flight & AI</h4>
+  <p>Built in Lapu-Lapu City, Mactan Island • Since 2014 • This 1521 chronology is an educational tribute, images are AI-reimagined historical paintings.</p>
+  <div class="links">
+    <a href="https://www.youtube.com/channel/UCq7YUYIdRcTE7oIslPAYTUA" target="_blank">YouTube</a>
+    <a href="https://facebook.com/budots.media.ph" target="_blank">Facebook</a>
+    <a href="https://instagram.com/budotsmediaph" target="_blank">Instagram</a>
+    <a href="mailto:budotsmedia@gmail.com">Contact</a>
+  </div>
+  <p style="margin-top:28px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;opacity:.6">© 2026 Budots Media Philippines • Founder Bart Sakwerda • Historical sources: Pigafetta, Aganduru Moriz, Scott</p>
 </footer>
 
+<div id="lightbox">
+  <button class="close" id="lbClose">✕</button>
+  <img id="lbImg" src="" alt="">
+</div>
+
 <script>
-const V=[
-["HM0TkIvsH2Q","FOUNDEVER 2026 Closing Ceremony","Corporate sportsfest closing ceremony, Cebu.","10 Jul 2026"],
-["X2D5nBltCTw","FOUNDEVER — Cebu Sportfest Opening Ceremony","Corporate sportsfest opening, USJ-R Coliseum.","Jul 2026"],
-["KIcZ4JUxLm8","POCC 2026 Shangri-La dragon boat regatta","Philippines Outrigger Canoe Club regatta, Cebu.","2 Jul 2026"],
-["mBHzsuLGNo4","ASURION Cebu — Grand Opening 2026","Grand launch event, Bonifacio District, Cebu.","2 Jul 2026"],
-["ZwjXtgwZF5Q","89th Cebu City Charter Day","Testimonial dinner, Waterfront Cebu City Hotel.","2 Jul 2026"],
-["CdgKLH92OoA","ASEAN Tourism Showcase 2026","Love The Philippines regional showcase.","2 Jul 2026"],
-["u7FoCVjkZhA","Outdoors 7 at Ayala — outdoor sports festival","DOT Central Visayas Outdoors7 Hub launch, Ayala Center Cebu.","1 Mar 2026"],
-["HCaH_1grvK0","POCC 116 km paddle: Lapulapu–Camotes","Client: Philippines Outrigger Canoe Club.","7 Jan 2026"],
-["e_25EcopAEg","AIDA Freedive Maribago, Lapu-Lapu City","IDA Depth Championship coverage.","30 Dec 2025"],
-["RxvXOF4HX_4","World Tourism Day 2025","Tourism celebration coverage.","30 Dec 2025"],
-["2vJHzDurNLs","Ironman 2022 BTS — ADMRANCH FPV","Behind the scenes with FPV drone pilot.","30 Dec 2025"],
-["oxxMvogbUm4","NUSTAR 2025 Rhythm of Wellness","Wellness event at NUSTAR Resort Cebu.","30 Dec 2025"]
+const SLIDES = [
+  {
+    date: "Sept 20, 1519",
+    loc: "Sanlúcar de Barrameda, Spain",
+    title: "The Armada de Molucca Departs",
+    em: "Five ships, 270 men",
+    img: "images/1521/01-departure.jpg",
+    desc: "Magellan leaves Spain under Charles I, funded to find a western route to the Spice Islands. Five ships: Trinidad, San Antonio, Concepción, Victoria, Santiago. Only Victoria will return.",
+    facts: ["Goal: Moluccas", "Captain: Fernão de Magalhães", "Chronicler: Pigafetta"]
+  },
+  {
+    date: "March 16, 1521",
+    loc: "Homonhon Island, Samar",
+    title: "First Sight of the Philippines",
+    em: "Zamal — the island of Samar",
+    img: "images/1521/02-homonhon-arrival.jpg",
+    desc: "After 98 days crossing the Pacific with no fresh food, crew suffering scurvy, they sight Samar. They land on uninhabited Homonhon to rest. Enrique, Magellan's Malay slave-interpreter, realizes he understands the locals — they are near home.",
+    facts: ["98 days at sea", "Enrique understands local language", "First contact peaceful"]
+  },
+  {
+    date: "March 28–31, 1521",
+    loc: "Limasawa Island",
+    title: "Alliance & First Mass",
+    em: "Blood compact with Rajah Kolambu",
+    img: "images/1521/03-limasawa-mass.jpg",
+    desc: "Rajah Kolambu of Limasawa welcomes them. They perform casi casi blood compact. On Easter Sunday, March 31, Fr. Pedro de Valderrama holds the First Mass in the Philippines. Kolambu and his brother Siagu attend, marking first Catholic mass in Asia's future Catholic nation.",
+    facts: ["First Mass: Easter 1521", "Rajahs Kolambu & Siagu", "Pigafetta documents 1st baptismal cross"]
+  },
+  {
+    date: "April 7, 1521",
+    loc: "Cebu Harbor, Sugbu",
+    title: "Arrival in Cebu",
+    em: "The great trading port of Sugbu",
+    img: "images/1521/04-cebu-arrival.jpg",
+    desc: "Guided by Kolambu, they enter Cebu — the most powerful port in the Visayas. Rajah Humabon is wary, demands tribute. Enrique tells him they are friends of the Rajah of Limasawa and serve the most powerful king in the world. Humabon welcomes them with food, gold, and ceremony.",
+    facts: ["Rajah Humabon: King of Cebu", "Enrique as translator", "Cebu was Hindu-Buddhist trading hub"]
+  },
+  {
+    date: "April 14, 1521",
+    loc: "Cebu, Villa de San Miguel",
+    title: "Baptism & the Santo Niño",
+    em: "800 Cebuanos baptized",
+    img: "images/1521/05-baptism-santo-nino.jpg",
+    desc: "Magellan convinces Humabon that Christianity will make him stronger. Humabon, his wife Hara Amihan (baptized as Juana), and 800 subjects are baptized. Magellan gifts Juana the small statue of Santo Niño — today the oldest Christian artifact in the Philippines, still venerated in Basilica Minore del Santo Niño.",
+    facts: ["Santo Niño gift to Queen Juana", "Rajah becomes Carlos", "Still Philippines' most sacred icon"]
+  },
+  {
+    date: "April 26, 1521",
+    loc: "Mactan Island, Opong",
+    title: "Lapulapu Refuses",
+    em: "Datu of Mactan says no",
+    img: "images/1521/06-lapulapu-defiance.jpg",
+    desc: "Zula, a chief of Mactan, sends word he will obey Spain, but his rival Lapulapu refuses. Pigafetta writes Lapulapu is old but feared. Humabon urges Magellan to punish him to prove Spanish power. Magellan decides to attack with only 60 men, leaving others to guard ships — underestimating the terrain and the Visayan warriors.",
+    facts: ["Zula vs Lapulapu: two chiefs of Mactan", "Lapulapu: ~70 years old, tattooed warrior", "Magellan rejects Humabon's 1000 warriors"]
+  },
+  {
+    date: "April 27, 1521 — Dawn",
+    loc: "Mactan Shallow Reef, Punta Engaño",
+    title: "Battle of Mactan",
+    em: "Death of Magellan",
+    img: "images/1521/07-battle-mactan.jpg",
+    desc: "At dawn, 49 armored Spaniards wade through coral — boats can't approach due to reefs. 1,500 warriors led by Lapulapu wait. Muskets and crossbows are useless, powder wet. They target Magellan's legs — unarmored. Pigafetta: 'They threw bamboo spears... one poisoned arrow struck his leg.' Magellan falls. His body never recovered. The first Filipino resistance succeeds.",
+    facts: ["60 vs 1500", "Coral reef prevented cannon support", "Magellan age 41", "First recorded Filipino victory"]
+  },
+  {
+    date: "Today • 2026",
+    loc: "Lapu-Lapu City, Mactan Island",
+    title: "Legacy of Freedom",
+    em: "Kadaugan sa Mactan",
+    img: "images/1521/08-legacy.jpg",
+    desc: "Every April 27, Lapu-Lapu City reenacts Kadaugan sa Mactan. Magellan's cross and Lapulapu's shrine stand 100 meters apart — two sides of one story. Budots Media films this festival every year by drone. This island's story is why we tell stories.",
+    facts: ["Lapu-Lapu Day: April 27", "Shrine 20m bronze statue", "Budots studio 4km away"]
+  }
 ];
-const S=[
-["snoBz6h7aN8","EPSON opening Cebu branch 2026","Corporate opening.","10 Jul 2026"],
-["atCi9_hHIws","DOT 'Love Philippines' logo generator","Gen-AI logo experiment.","2 Jul 2026"],
-["o1zNuhSj92A","Cindy Cinco Wedding 2026","Wedding highlight.","8 Apr 2026"],
-["HtGx84xFocI","Andrales Print reel edit","Client social reel.","17 Jan 2026"],
-["tKxiK8gWFCY","With Neviann Sanchez","Creator collab.","17 Jan 2026"],
-["3F5xyTlEdIE","DVSHOP Sneakers Cebu","Retail client reel.","8 Jan 2026"],
-["QDNgth5-YUU","Res Toe Run 2025","Shoe shop reel.","30 Dec 2025"],
-["VIT7AkrM0O0","Cebu Island Hopping","Tourism client reel.","30 Dec 2025"],
-["0cctTER1j7Y","JPARK Resort shoot BTS","Behind the scenes.","30 Dec 2025"],
-["7MpvJfMp6cM","Club Cebu Island Hopping promo","Tourism promo.","30 Dec 2025"]
-];
-const INIT=12; let vLimit=INIT,sLimit=INIT,term='';
-function card(i,kind){
-const url=kind==='short'?`https://youtube.com/shorts/${i[0]}`:`https://youtu.be/${i[0]}`;
-return `<article class="card"><a href="${url}" target="_blank" rel="noopener" aria-label="${i[1]}"><img loading="lazy" src="https://img.youtube.com/vi/${i[0]}/hqdefault.jpg" alt="${i[1]}"></a>
-<div class="body"><h3 class="title"><a href="${url}" target="_blank" rel="noopener">${i[1]}</a></h3>
-<p class="desc">${i[2]}</p><time class="date">${i[3]}</time></div></article>`;
+
+const viewerImg = document.getElementById('viewerImg');
+const thumbsEl = document.getElementById('thumbs');
+const timelinePane = document.getElementById('timelinePane');
+const viewerTitle = document.getElementById('viewerTitle');
+const viewerCount = document.getElementById('viewerCount');
+const progress = document.getElementById('progress');
+
+let active = 0;
+let autoTimer = null;
+
+function build(){
+  SLIDES.forEach((s,i)=>{
+    const im = document.createElement('img');
+    im.src = s.img;
+    im.alt = s.title;
+    im.loading = i<2 ? 'eager' : 'lazy';
+    if(i===0) im.classList.add('active');
+    im.addEventListener('click',()=>openLightbox(s.img));
+    viewerImg.appendChild(im);
+
+    const th = document.createElement('div');
+    th.className = 'thumb'+(i===0?' active':'');
+    th.innerHTML = `<img src="${s.img}" alt="">`;
+    th.onclick = ()=>go(i);
+    thumbsEl.appendChild(th);
+
+    const card = document.createElement('div');
+    card.className = 'slide-card'+(i===0?' active':'');
+    card.innerHTML = `
+      <div class="dot-node"></div>
+      <div class="date-badge">${s.date} <span class="loc">• ${s.loc}</span></div>
+      <h3>${s.title} <em>${s.em}</em></h3>
+      <p>${s.desc}</p>
+      <div class="facts">${s.facts.map(f=>`<span class="fact">${f}</span>`).join('')}</div>
+    `;
+    card.onclick = ()=>go(i);
+    timelinePane.appendChild(card);
+  });
 }
-function render(){
-const f=a=>a.filter(i=>(i[1]+' '+i[2]).toLowerCase().includes(term));
-const v=f(V),s=f(S);
-document.getElementById('vgrid').innerHTML=v.slice(0,vLimit).map(i=>card(i,'video')).join('');
-document.getElementById('sgrid').innerHTML=s.slice(0,sLimit).map(i=>card(i,'short')).join('');
-document.getElementById('vmore').style.display=v.length>vLimit?'block':'none';
-document.getElementById('smore').style.display=s.length>sLimit?'block':'none';
-requestAnimationFrame(()=>document.querySelectorAll('.card').forEach((c,k)=>setTimeout(()=>c.classList.add('in'),Math.min(k*35,450))));
+
+function go(n){
+  if(n<0) n=SLIDES.length-1;
+  if(n>=SLIDES.length) n=0;
+  active=n;
+  const imgs = viewerImg.querySelectorAll('img');
+  const thumbs = thumbsEl.querySelectorAll('.thumb');
+  const cards = timelinePane.querySelectorAll('.slide-card');
+  imgs.forEach((im,i)=>im.classList.toggle('active', i===n));
+  thumbs.forEach((t,i)=>t.classList.toggle('active', i===n));
+  cards.forEach((c,i)=>c.classList.toggle('active', i===n));
+  viewerTitle.textContent = `${SLIDES[n].date} — ${SLIDES[n].title}`;
+  viewerCount.textContent = `${n+1} / ${SLIDES.length}`;
+  const activeThumb = thumbs[n];
+  if(activeThumb) activeThumb.scrollIntoView({behavior:'smooth', inline:'center', block:'nearest'});
+  const activeCard = cards[n];
+  if(window.innerWidth>980){
+    activeCard.scrollIntoView({behavior:'smooth', block:'center'});
+  }
 }
-document.getElementById('q').addEventListener('input',e=>{term=e.target.value.toLowerCase();vLimit=sLimit=term?999:INIT;render()});
-document.getElementById('vmore').onclick=()=>{vLimit=999;render()};
-document.getElementById('smore').onclick=()=>{sLimit=999;render()};
-render();
-/* clients */
-const CDN='https://raw.githubusercontent.com/budotsmediaph/budotsmediaph-cdn/main/public/';
-const LOGOS=[["department-tourism-philippines-bw-logo.png","DOT Philippines","https://tourism.gov.ph"],["budotdsmediaphilippines-bw-logo-jpark-resort.png","JPark Island Resort","https://www.jparkislandresort.com"],["nustar-resort-casino-logo-bw.png","NUSTAR","https://www.nustar.ph"],["megaworld-lgoo-bw.png","Megaworld","https://www.megaworldcorp.com"],["mactan-new-town-logo-bw.png","Mactan Newtown","https://www.themactannewtown.com"],["savoy-hotel-mactan-logo.png","Savoy Hotel","https://www.savoyhotelmactan.com.ph"],["belmont-hotel-mactan.png","Belmont Hotel","https://www.belmonthotelmactan.com.ph"],["byd-cars-logo.png","BYD Cars","https://www.bydcarsphilippines.com"],["harldeydavidson-logo-philippines-budotsmedia.png","Harley-Davidson","https://www.harley-davidson.com/ph/en/index.html"],["cclex-logo-bw.png","CCLEX","https://www.cclex.com.ph"],["aboitiz-foundation-philippines.png","Aboitiz Foundation","https://aboitizfoundation.org"],["dexcom-logo-bw.png","Dexcom","https://www.dexcom.com"],["foundever-logo-bw.png","Foundever","https://foundever.com"],["condura-logo-bw.png","Condura","https://condura.ph"],["gordon-ramsey-fish-chips-logo.png","Gordon Ramsay","https://www.gordonramsayrestaurants.com"]];
-document.getElementById('lgrid').innerHTML=LOGOS.map(l=>'<a href="'+l[2]+'" target="_blank" rel="noopener" title="'+l[1]+'"><img loading="lazy" src="'+CDN+l[0]+'" alt="'+l[1]+'"></a>').join('');
+
+document.getElementById('prevBtn').onclick = ()=>go(active-1);
+document.getElementById('nextBtn').onclick = ()=>go(active+1);
+document.getElementById('autoBtn').onclick = function(){
+  if(autoTimer){
+    clearInterval(autoTimer); autoTimer=null;
+    this.textContent='▶ Autoplay'; this.classList.remove('active');
+  } else {
+    autoTimer=setInterval(()=>go(active+1), 4200);
+    this.textContent='⏸ Pause'; this.classList.add('active');
+  }
+};
+
+window.addEventListener('keydown', e=>{
+  if(e.key==='ArrowRight') go(active+1);
+  if(e.key==='ArrowLeft') go(active-1);
+});
+
+// progress bar
+window.addEventListener('scroll', ()=>{
+  const h = document.documentElement;
+  const scrolled = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+  progress.style.width = scrolled + '%';
+});
+
+// Intersection auto-sync when scrolling timeline
+let ticking=false;
+timelinePane.addEventListener('scroll', ()=>{
+  if(ticking) return;
+  ticking=true;
+  requestAnimationFrame(()=>{
+    const cards = timelinePane.querySelectorAll('.slide-card');
+    let best=0, bestDist=Infinity;
+    cards.forEach((c,i)=>{
+      const r = c.getBoundingClientRect();
+      const dist = Math.abs(r.top - window.innerHeight*0.35);
+      if(dist<bestDist){bestDist=dist; best=i;}
+    });
+    if(best!==active) go(best);
+    ticking=false;
+  });
+});
+
+// Lightbox
+const lb = document.getElementById('lightbox');
+const lbImg = document.getElementById('lbImg');
+function openLightbox(src){ lbImg.src=src; lb.classList.add('open'); }
+document.getElementById('lbClose').onclick=()=>lb.classList.remove('open');
+lb.onclick=(e)=>{ if(e.target===lb) lb.classList.remove('open'); };
+
+build();
+
+// swipe for mobile viewer
+let sx=0;
+viewerImg.addEventListener('touchstart', e=>sx=e.touches[0].clientX);
+viewerImg.addEventListener('touchend', e=>{
+  const dx = e.changedTouches[0].clientX - sx;
+  if(Math.abs(dx)>50){ if(dx<0) go(active+1); else go(active-1); }
+});
 </script>
 </body>
 </html>
